@@ -1,0 +1,308 @@
+/* style.css - Core CSS for Samurai Portfolio */
+
+/* Custom Variables and Base Setup (Off-White Washi Scroll Aesthetic) */
+:root {
+  --color-black: #ECD9BA;     /* Background: warm parchment paper */
+  --color-dark: #dfccad;      /* Secondary blocks, headers/footers */
+  --color-gray: #e6d3b4;      /* Card panels */
+  --color-light-gray: #cfbca0; /* Dividers & scrollbars */
+  --color-red: #e63946;
+  --color-crimson: #d90429;
+  --color-gold: #ffb703;
+  --color-white: #1a1a1a;     /* Inverted Text: dark charcoal */
+  --color-muted: #575249;     /* Inverted Muted Text: charcoal-gray */
+  
+  --font-japanese: 'Cinzel', serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  --glow-red: 0 0 8px rgba(217, 4, 41, 0.25), 0 0 15px rgba(217, 4, 41, 0.15);
+  --glow-red-strong: 0 0 15px rgba(217, 4, 41, 0.7), 0 0 30px rgba(217, 4, 41, 0.4);
+}
+
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-black);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(217, 4, 41, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(217, 4, 41, 0.03) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: url(#paper-grain);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.8;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-light-gray);
+  border-radius: 4px;
+  border: 2px solid var(--color-black);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-crimson);
+}
+
+/* Custom Selection */
+::selection {
+  background: var(--color-crimson);
+  color: var(--color-white);
+}
+
+/* Typography Helpers */
+.title-font {
+  font-family: var(--font-japanese);
+  letter-spacing: 0.1em;
+}
+
+/* Glassmorphism Styles (Light/Washi Overrides) */
+.glass-panel {
+  background: rgba(247, 245, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  background: rgba(240, 240, 240, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(217, 4, 41, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.08);
+}
+
+/* Red Neon Accents */
+.border-glow-red {
+  border-color: rgba(217, 4, 41, 0.5);
+  box-shadow: var(--glow-red);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 8px rgba(217, 4, 41, 0.6);
+}
+
+/* Katana Slash Hover Effect for Cards */
+.slash-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.slash-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(217, 4, 41, 0.4) 60%,
+    transparent 100%
+  );
+  transform: rotate(35deg);
+  transition: none;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.slash-card:hover::before {
+  animation: slash-animation 0.75s ease-out forwards;
+}
+
+@keyframes slash-animation {
+  0% {
+    left: -60%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    left: 140%;
+    opacity: 0;
+  }
+}
+
+/* Premium Button Slashes */
+.btn-slash {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-slash::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background-color: var(--color-crimson);
+  z-index: -1;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transform: skewX(-15deg);
+  transform-origin: left;
+}
+
+.btn-slash:hover::after {
+  width: 120%;
+}
+
+/* Ink Bleed Splash Animation for Loader transition */
+.ink-transition {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.ink-transition.hidden-state {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+
+
+/* Timeline Components */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--color-light-gray), var(--color-crimson), var(--color-light-gray));
+}
+
+.timeline-dot {
+  box-shadow: 0 0 0 4px rgba(217, 4, 41, 0.2);
+}
+
+/* Brush stroke SVGs styled */
+.brush-stroke {
+  mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg"><path d="M10,50 Q100,20 250,50 T490,50" stroke="black" stroke-width="30" fill="none" stroke-linecap="round"/></svg>');
+  mask-size: cover;
+}
+
+/* Pulse Glow Keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.4);
+    border-color: rgba(217, 4, 41, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(217, 4, 41, 0.8);
+    border-color: rgba(217, 4, 41, 0.8);
+  }
+}
+
+.pulse-border-glow {
+  animation: pulse-glow 2.5s infinite;
+}
+
+/* Glowing text active node */
+.active-nav-link {
+  color: var(--color-crimson) !important;
+  text-shadow: 0 0 8px rgba(217, 4, 41, 0.5);
+}
+
+.active-nav-link::after {
+  width: 100% !important;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-crimson);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* =========================================================================
+   9. DARK MODE OVERRIDES
+   ========================================================================= */
+body.dark-theme {
+  --color-black: #050505;      /* Background: deep black */
+  --color-dark: #0a0a0a;       /* Secondary blocks */
+  --color-gray: #151515;       /* Card panels */
+  --color-light-gray: #222222;  /* Dividers & scrollbars */
+  --color-white: #f8f9fa;      /* Primary text: white */
+  --color-muted: #8a8a8a;      /* Muted text: light gray */
+}
+
+/* In dark mode, lower the paper grain overlay opacity to make it subtle */
+body.dark-theme::after {
+  opacity: 0.22;
+}
+
+/* Glassmorphism overrides for dark mode */
+body.dark-theme .glass-panel {
+  background: rgba(10, 10, 10, 0.75);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-theme .glass-card {
+  background: rgba(15, 15, 15, 0.6);
+  border-color: rgba(255, 255, 255, 0.03);
+}
+
+body.dark-theme .glass-card:hover {
+  border-color: rgba(217, 4, 41, 0.3);
+  background: rgba(20, 20, 20, 0.85);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Highlights background icon color adjustments */
+body.dark-theme #highlights .absolute.text-black\/5 {
+  color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Loading screen stays dark for cinematic entry */
+#loader {
+  background-color: #050505 !important;
+}
+
+body.dark-theme #loader {
+  background-color: #050505 !important;
+}

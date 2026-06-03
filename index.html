@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudipta Naiya | Developer & Startup Enthusiast</title>
+  <meta name="description" content="Sudipta Naiya's modern Samurai-inspired developer portfolio. Code like a samurai, build like a founder.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            samurai: {
+              black: 'var(--color-black)',
+              dark: 'var(--color-dark)',
+              gray: 'var(--color-gray)',
+              lightGray: 'var(--color-light-gray)',
+              red: '#e63946',
+              crimson: '#d90429',
+              light: 'var(--color-white)',
+              muted: 'var(--color-muted)'
+            }
+          },
+          fontFamily: {
+            japanese: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-samurai-black text-samurai-light">
+
+  <!-- SVG Paper Grain Filter -->
+  <svg style="display: none;">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.07 0" />
+    </filter>
+  </svg>
+
+  <!-- Interactive Wind-Blown Leaf Particles -->
+  <canvas id="leaf-canvas" class="fixed inset-0 pointer-events-none z-[1]"></canvas>
+
+
+
+  <!-- Custom Loading Screen -->
+  <div id="loader" class="fixed inset-0 bg-samurai-black z-[10000] flex flex-col justify-center items-center overflow-hidden">
+    <div class="relative flex flex-col items-center">
+      <!-- Animated Japanese Crest SVG (Enso circle + Katana) -->
+      <svg class="w-32 h-32 mb-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer brush circle -->
+        <path id="crest-enso" d="M 50,10 A 40,40 0 1,1 15,35" stroke="#d90429" stroke-width="4" stroke-linecap="round" class="opacity-80"/>
+        <!-- Katana blade silhouette (styled diagonally) -->
+        <path id="crest-blade" d="M 20,80 L 80,20" stroke="#f8f9fa" stroke-width="3" stroke-linecap="round" class="opacity-90"/>
+        <!-- Katana guard (tsuba) -->
+        <circle id="crest-guard" cx="30" cy="70" r="5" fill="#d90429" class="opacity-90"/>
+        <!-- Hilt (tsuka) -->
+        <path id="crest-hilt" d="M 30,70 L 15,85" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round" class="opacity-90"/>
+      </svg>
+      <h1 class="text-3xl md:text-4xl font-bold tracking-widest text-samurai-light title-font uppercase mb-2">
+        Sudipta Naiya
+      </h1>
+      <p class="text-sm md:text-base tracking-[0.3em] text-samurai-crimson font-medium uppercase font-japanese">
+        Code & Legacy
+      </p>
+      
+      <!-- Loading progress line -->
+      <div class="w-48 h-[2px] bg-samurai-lightGray mt-8 relative overflow-hidden rounded">
+        <div id="loader-bar" class="absolute left-0 top-0 h-full w-0 bg-samurai-crimson transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center space-x-2 text-2xl font-black title-font tracking-wider text-samurai-light hover:text-samurai-crimson transition-colors duration-300">
+        <span>SUDIPTA</span><span class="text-samurai-crimson">.</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">HOME</a>
+        <a href="#projects" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">PROJECTS</a>
+        <a href="#startups" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">STARTUPS</a>
+        <a href="#about" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">ABOUT ME</a>
+        <a href="#resume" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">RESUME</a>
+        <a href="#connect" class="nav-link text-sm font-medium tracking-wider text-samurai-muted hover:text-samurai-light transition-colors relative py-1">CONNECT</a>
+      </nav>
+
+      <!-- CTA Button & Theme Toggle (Desktop) -->
+      <div class="hidden md:flex items-center space-x-4">
+        <!-- Katana theme toggle button -->
+        <button id="theme-toggle-btn" class="p-2.5 rounded-full border border-samurai-crimson/30 hover:border-samurai-crimson text-samurai-crimson bg-samurai-gray/20 hover:bg-samurai-crimson hover:text-samurai-black transition-all duration-300" title="Toggle Theme (Light/Dark)">
+          <i data-lucide="sword" class="w-5 h-5 rotate-45"></i>
+        </button>
+        <a href="#resume" class="btn-slash px-6 py-2.5 text-xs font-semibold tracking-widest text-samurai-light border border-samurai-crimson uppercase transition-colors duration-300 inline-block">
+          Download Resume
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="md:hidden flex items-center space-x-3">
+        <button id="theme-toggle-mobile-btn" class="p-2 text-samurai-crimson hover:text-samurai-light transition-colors" title="Toggle Theme">
+          <i data-lucide="sword" class="w-5 h-5 rotate-45"></i>
+        </button>
+        <button id="mobile-menu-btn" class="text-samurai-light hover:text-samurai-crimson transition-colors focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-samurai-dark border-b border-white/5 py-6 px-6 space-y-4 flex flex-col items-center">
+      <a href="#home" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">HOME</a>
+      <a href="#projects" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">PROJECTS</a>
+      <a href="#startups" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">STARTUPS</a>
+      <a href="#about" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">ABOUT ME</a>
+      <a href="#resume" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">RESUME</a>
+      <a href="#connect" class="mobile-nav-link text-lg font-medium tracking-widest text-samurai-light">CONNECT</a>
+      <a href="#resume" class="px-6 py-2 w-full text-center text-xs font-semibold tracking-widest text-samurai-light border border-samurai-crimson uppercase inline-block">
+        Download Resume
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="relative z-10">
+
+    <!-- HOME SECTION / HERO -->
+    <section id="home" class="min-h-screen pt-20 flex flex-col justify-center relative overflow-hidden px-6 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full py-12 md:py-24">
+        
+        <!-- Left Column: Copy & Actions -->
+        <div class="lg:col-span-7 flex flex-col space-y-8 z-10">
+          <div class="inline-flex items-center space-x-2 text-samurai-crimson uppercase tracking-[0.25em] text-xs md:text-sm font-semibold">
+            <span class="w-8 h-[1px] bg-samurai-crimson"></span>
+            <span>Developer Portfolio</span>
+          </div>
+          
+          <h1 class="text-4xl md:text-6xl font-black tracking-tight title-font text-samurai-light uppercase leading-[1.1] z-10">
+            HII I AM <span class="text-transparent bg-clip-text bg-gradient-to-r from-samurai-light via-samurai-red to-samurai-crimson text-glow-red">SUDIPTA</span> ,<br>
+            FROM <span class="text-transparent bg-clip-text bg-gradient-to-r from-samurai-light via-samurai-light to-samurai-crimson">INDIA</span>
+          </h1>
+          
+          <p class="text-base md:text-lg text-samurai-muted max-w-xl font-medium tracking-wide leading-relaxed">
+            BCA Student &bull; Software Developer &bull; Startup Enthusiast &bull; Hackathon Participant
+          </p>
+          
+          <!-- Actions -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#projects" class="btn-slash bg-samurai-crimson border border-samurai-crimson px-8 py-3.5 text-sm font-bold tracking-widest text-samurai-light uppercase hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] transition-all">
+              View Projects
+            </a>
+            <button onclick="downloadResume()" class="btn-slash border border-white/20 hover:border-samurai-crimson px-8 py-3.5 text-sm font-bold tracking-widest text-samurai-light uppercase transition-all flex items-center space-x-2 cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4 text-samurai-crimson"></i>
+              <span>Download Resume</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Right Column: Cinematic Art Layout -->
+        <div class="lg:col-span-5 relative flex justify-center items-center z-0">
+          <!-- Background glowing red disc -->
+          <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-samurai-crimson to-transparent opacity-20 filter blur-3xl"></div>
+          
+          <!-- Samurai Silhouette Showcase Frame -->
+          <div class="relative w-full max-w-sm aspect-[4/5] md:aspect-[3/4] border border-white/10 p-3 bg-samurai-gray/30 backdrop-blur-md overflow-hidden rounded group transition-all duration-700 hover:border-samurai-crimson/50 hover:shadow-[0_0_40px_rgba(217,4,41,0.25)]">
+            
+            <!-- Sword divider indicator line -->
+            <div class="absolute top-0 right-0 h-full w-[1px] bg-gradient-to-b from-transparent via-samurai-crimson to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-samurai-crimson to-transparent"></div>
+            
+            <!-- Image Frame -->
+            <div class="relative w-full h-full overflow-hidden rounded bg-black">
+              <img id="hero-samurai-img" src="images/samurai1.jpg" alt="Samurai Silhouette" class="w-full h-full object-cover opacity-85 transition-all duration-1000 group-hover:scale-105 group-hover:opacity-100">
+              
+              <!-- Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-samurai-black via-transparent to-transparent opacity-90"></div>
+              
+              <!-- Frame Corner Accents -->
+              <div class="absolute top-4 left-4 w-3 h-3 border-t-2 border-l-2 border-samurai-crimson"></div>
+              <div class="absolute top-4 right-4 w-3 h-3 border-t-2 border-r-2 border-samurai-crimson"></div>
+              <div class="absolute bottom-4 left-4 w-3 h-3 border-b-2 border-l-2 border-samurai-crimson"></div>
+              <div class="absolute bottom-4 right-4 w-3 h-3 border-b-2 border-r-2 border-samurai-crimson"></div>
+              
+              <!-- Tag inside image -->
+              <div class="absolute bottom-6 left-6 right-6 flex justify-between items-center">
+                <div>
+                  <h4 class="text-xs font-bold tracking-[0.2em] uppercase text-samurai-light font-japanese">SUDIPTA NAIYA</h4>
+                  <p class="text-[10px] text-samurai-crimson tracking-wider uppercase font-semibold">The Way of Code</p>
+                </div>
+                <button id="switch-art-btn" class="glass-panel p-2 rounded border border-white/10 hover:border-samurai-crimson text-samurai-light hover:text-samurai-crimson transition-all duration-300">
+                  <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- HIGHLIGHTS SECTION -->
+    <section id="highlights" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        
+        <!-- CGPA -->
+        <div class="glass-card p-6 md:p-8 rounded flex flex-col justify-between items-start border border-white/5 relative group hover:border-samurai-crimson/30 overflow-hidden">
+          <div class="absolute top-0 right-0 p-3 text-black/5 group-hover:text-samurai-crimson/10 transition-colors duration-300">
+            <i data-lucide="graduation-cap" class="w-16 h-16"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold tracking-[0.15em] text-samurai-muted uppercase mb-2">Academics</p>
+            <h3 class="text-4xl md:text-5xl font-black title-font text-samurai-light mb-1">
+              <span class="count-up" data-target="8.57" data-decimals="2">0.00</span>
+            </h3>
+          </div>
+          <p class="text-xs md:text-sm text-samurai-muted font-medium mt-4">CGPA at Institute of Engineering and Management (IEM)</p>
+        </div>
+
+        <!-- Hackathons -->
+        <div class="glass-card p-6 md:p-8 rounded flex flex-col justify-between items-start border border-white/5 relative group hover:border-samurai-crimson/30 overflow-hidden">
+          <div class="absolute top-0 right-0 p-3 text-black/5 group-hover:text-samurai-crimson/10 transition-colors duration-300">
+            <i data-lucide="code" class="w-16 h-16"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold tracking-[0.15em] text-samurai-muted uppercase mb-2">Competition</p>
+            <h3 class="text-4xl md:text-5xl font-black title-font text-samurai-light mb-1">
+              <span class="count-up" data-target="12">0</span>+
+            </h3>
+          </div>
+          <p class="text-xs md:text-sm text-samurai-muted font-medium mt-4">Hackathons Participated & Challenged</p>
+        </div>
+
+        <!-- Startup Competitions -->
+        <div class="glass-card p-6 md:p-8 rounded flex flex-col justify-between items-start border border-white/5 relative group hover:border-samurai-crimson/30 overflow-hidden">
+          <div class="absolute top-0 right-0 p-3 text-black/5 group-hover:text-samurai-crimson/10 transition-colors duration-300">
+            <i data-lucide="trophy" class="w-16 h-16"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold tracking-[0.15em] text-samurai-muted uppercase mb-2">Incubation</p>
+            <h3 class="text-4xl md:text-5xl font-black title-font text-samurai-light mb-1">
+              <span class="count-up" data-target="3">0</span>
+            </h3>
+          </div>
+          <p class="text-xs md:text-sm text-samurai-muted font-medium mt-4">Startup Pitch Competitions Won</p>
+        </div>
+
+        <!-- Projects Built -->
+        <div class="glass-card p-6 md:p-8 rounded flex flex-col justify-between items-start border border-white/5 relative group hover:border-samurai-crimson/30 overflow-hidden">
+          <div class="absolute top-0 right-0 p-3 text-black/5 group-hover:text-samurai-crimson/10 transition-colors duration-300">
+            <i data-lucide="rocket" class="w-16 h-16"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold tracking-[0.15em] text-samurai-muted uppercase mb-2">Portfolio</p>
+            <h3 class="text-4xl md:text-5xl font-black title-font text-samurai-light mb-1">
+              <span class="count-up" data-target="15">0</span>+
+            </h3>
+          </div>
+          <p class="text-xs md:text-sm text-samurai-muted font-medium mt-4">Full-Stack & Utility Projects Engineered</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Arsenal</p>
+        <h2 class="text-3xl md:text-4xl font-black title-font uppercase">Tools of the Trade</h2>
+        <div class="w-16 h-[2px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Frontend -->
+        <div class="glass-card p-6 rounded border border-white/5 relative overflow-hidden flex flex-col">
+          <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-samurai-crimson to-transparent"></div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="p-2 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson">
+              <i data-lucide="layout" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold title-font tracking-wide">Frontend</h3>
+          </div>
+          
+          <ul class="space-y-4 flex-grow">
+            <!-- HTML5 -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>HTML5</span>
+                <span>95%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="95%"></div>
+              </div>
+            </li>
+            <!-- CSS3 -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>CSS3 & Tailwind</span>
+                <span>90%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="90%"></div>
+              </div>
+            </li>
+            <!-- JavaScript -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>JavaScript</span>
+                <span>85%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="85%"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Programming -->
+        <div class="glass-card p-6 rounded border border-white/5 relative overflow-hidden flex flex-col">
+          <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-samurai-crimson to-transparent"></div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="p-2 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold title-font tracking-wide">Programming</h3>
+          </div>
+          
+          <ul class="space-y-4 flex-grow">
+            <!-- C/C++ -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>C & C++</span>
+                <span>85%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="85%"></div>
+              </div>
+            </li>
+            <!-- Java -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>Java</span>
+                <span>80%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="80%"></div>
+              </div>
+            </li>
+            <!-- OOP -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>OOP Paradigms</span>
+                <span>85%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="85%"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Database -->
+        <div class="glass-card p-6 rounded border border-white/5 relative overflow-hidden flex flex-col">
+          <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-samurai-crimson to-transparent"></div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="p-2 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson">
+              <i data-lucide="database" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold title-font tracking-wide">Database</h3>
+          </div>
+          
+          <ul class="space-y-4 flex-grow">
+            <!-- DBMS -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>DBMS Principles</span>
+                <span>80%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="80%"></div>
+              </div>
+            </li>
+            <!-- SQL -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>SQL Server & MySQL</span>
+                <span>85%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="85%"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tools -->
+        <div class="glass-card p-6 rounded border border-white/5 relative overflow-hidden flex flex-col">
+          <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-samurai-crimson to-transparent"></div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="p-2 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold title-font tracking-wide">Tools</h3>
+          </div>
+          
+          <ul class="space-y-4 flex-grow">
+            <!-- VS Code -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>VS Code</span>
+                <span>95%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="95%"></div>
+              </div>
+            </li>
+            <!-- Git -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>Git Version Control</span>
+                <span>90%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="90%"></div>
+              </div>
+            </li>
+            <!-- GitHub -->
+            <li>
+              <div class="flex justify-between text-xs font-semibold mb-1 text-samurai-light">
+                <span>GitHub</span>
+                <span>90%</span>
+              </div>
+              <div class="w-full h-[3px] bg-samurai-lightGray rounded overflow-hidden">
+                <div class="h-full bg-samurai-crimson rounded bar-anim" style="width: 0%;" data-val="90%"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Showcase</p>
+        <h2 class="text-3xl md:text-4xl font-black title-font uppercase">Legendary Scrolls</h2>
+        <div class="w-16 h-[2px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        
+        <!-- Project 1: RoninPay -->
+        <div class="glass-card rounded border border-white/5 overflow-hidden flex flex-col group slash-card">
+          <!-- Styled Image Placeholder/Visual -->
+          <div class="h-56 bg-samurai-gray relative flex items-center justify-center overflow-hidden border-b border-white/5">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700" style="background-image: url('images/samurai2.jpg');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-samurai-black to-transparent"></div>
+            <div class="relative z-10 text-center flex flex-col items-center">
+              <div class="w-12 h-12 bg-samurai-crimson/10 border border-samurai-crimson/30 rounded-full flex items-center justify-center mb-3">
+                <i data-lucide="wallet" class="w-5 h-5 text-samurai-crimson"></i>
+              </div>
+              <h4 class="font-japanese text-sm font-bold tracking-widest text-samurai-light">DECENTRALIZED PAYMENTS</h4>
+            </div>
+            
+            <div class="absolute top-4 right-4 bg-samurai-crimson/80 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white z-20">
+              Active
+            </div>
+          </div>
+          
+          <div class="p-6 md:p-8 flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold tracking-wide text-samurai-light mb-3 font-japanese uppercase">RoninPay</h3>
+              <p class="text-sm text-samurai-muted mb-6 leading-relaxed">
+                A secure, decentralized Web3 payment processing platform optimized for developers, leveraging clean Object-Oriented Programming models in Java and smart contract integration concepts.
+              </p>
+              
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="text-[10px] font-semibold tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded uppercase text-samurai-muted">Java</span>
+                <span class="text-[10px] font-semibold tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded uppercase text-samurai-muted">OOP</span>
+                <span class="text-[10px] font-semibold tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded uppercase text-samurai-muted">Web3</span>
+                <span class="text-[10px] font-semibold tracking-wider bg-white/5 border border-white/10 px-2.5 py-1 rounded uppercase text-samurai-muted">SQLite</span>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center pt-4 border-t border-white/5">
+              <a href="https://github.com" target="_blank" class="flex items-center space-x-2 text-xs font-semibold tracking-widest text-samurai-muted hover:text-samurai-crimson transition-colors uppercase">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>Codebase</span>
+              </a>
+              <a href="#" class="flex items-center space-x-2 text-xs font-semibold tracking-widest text-samurai-crimson hover:text-samurai-light transition-colors uppercase">
+                <span>Live Dojo</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- STARTUPS SECTION -->
+    <section id="startups" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Ventures</p>
+        <h2 class="text-3xl md:text-4xl font-black title-font uppercase">From Ideas To Impact</h2>
+        <div class="w-16 h-[2px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <!-- Timeline presentation of Startup ideas -->
+      <div class="relative max-w-4xl mx-auto mt-12">
+        <!-- Vertical timeline line -->
+        <div class="absolute left-4 md:left-1/2 top-0 h-full w-[2px] timeline-line transform md:-translate-x-1/2"></div>
+        
+        <div class="space-y-12">
+          
+          <!-- Venture 1: Campus Tank (Award Winner) -->
+          <div class="relative flex flex-col md:flex-row items-stretch group">
+            <!-- Timeline dot -->
+            <div class="absolute left-4 md:left-1/2 top-8 w-4 h-4 rounded-full bg-samurai-crimson border-2 border-samurai-black transform -translate-x-1/2 timeline-dot z-20 pulse-border-glow"></div>
+            
+            <!-- Left Side (Empty on mobile, Content on desktop for alternating alignment) -->
+            <div class="w-full md:w-1/2 md:pr-12 md:text-right flex flex-col justify-center order-2 md:order-1 mobile-pl-12 md:pl-0 pl-10">
+              <div class="inline-flex md:justify-end items-center space-x-2 text-samurai-crimson uppercase tracking-[0.2em] text-[10px] font-bold mb-2">
+                <i data-lucide="award" class="w-4 h-4 text-glow-red animate-pulse"></i>
+                <span>Award Winning Venture</span>
+              </div>
+              <h3 class="text-2xl font-black text-samurai-light font-japanese uppercase">Campus Tank</h3>
+              <p class="text-xs text-samurai-crimson font-bold tracking-[0.1em] uppercase mt-1">Best Idea Award Winner</p>
+            </div>
+            
+            <!-- Right Side (Main details card) -->
+            <div class="w-full md:w-1/2 md:pl-12 order-3 md:order-2 mt-4 md:mt-0 pl-10">
+              <div class="glass-card p-6 md:p-8 rounded border-glow-red bg-samurai-crimson/5 relative overflow-hidden pulse-border-glow">
+                <!-- Red ambient light spot inside -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-samurai-crimson/10 rounded-full blur-xl pointer-events-none"></div>
+                
+                <div class="space-y-4">
+                  <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-wider text-samurai-muted">Problem</h5>
+                    <p class="text-sm text-samurai-light leading-relaxed">Student entrepreneurs lack structured resource support, mentor access, and quick pre-seed feedback pools inside academic centers.</p>
+                  </div>
+                  <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-wider text-samurai-muted">Solution</h5>
+                    <p class="text-sm text-samurai-light leading-relaxed">A digital student-pitch and networking sandbox that organizes campus incubations and bridges connection lanes to active regional founders.</p>
+                  </div>
+                  <div>
+                    <h5 class="text-[10px] font-bold uppercase tracking-wider text-samurai-muted">Future Vision</h5>
+                    <p class="text-sm text-samurai-crimson font-semibold">Scaling to incubate 50+ collegiate ideas across 5 target institutions next year.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Side: Narrative bio -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Chronicle</p>
+            <h2 class="text-3xl md:text-4xl font-black title-font uppercase">The Journey of a Modern Samurai</h2>
+            <div class="w-16 h-[2px] bg-samurai-crimson mt-4"></div>
+          </div>
+
+          <div class="space-y-4 text-samurai-muted text-sm md:text-base leading-relaxed">
+            <p>
+              I am <strong class="text-samurai-light">Sudipta Naiya</strong>, a dedicated Bachelor of Computer Applications (BCA) student, software developer, and passionate startup builder. I approach technology with the same philosophy a samurai brings to the sword: with focus, discipline, and constant refinement of my craft.
+            </p>
+            <p>
+              My development philosophy centers on creating elegant codebases that solve real-world struggles. Beyond programming logic, I thrive in hackathons, startup pitch zones, and cooperative product development structures where ideas transition into tangible impact.
+            </p>
+            <p>
+              I believe that consistency is the bridge between imagination and functional systems, matching technical architectures with founder execution goals.
+            </p>
+          </div>
+
+          <!-- Interests Subgrid -->
+          <div>
+            <h3 class="text-lg font-bold title-font tracking-wide mb-4 text-samurai-light uppercase">Fields of Interest</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Interest 1 -->
+              <div class="glass-panel p-4 rounded border border-white/5 flex items-center space-x-3 hover:border-samurai-crimson/25 transition-all">
+                <i data-lucide="video" class="w-5 h-5 text-samurai-crimson"></i>
+                <span class="text-xs md:text-sm font-semibold tracking-wider text-samurai-light">Cinematography</span>
+              </div>
+              <!-- Interest 2 -->
+              <div class="glass-panel p-4 rounded border border-white/5 flex items-center space-x-3 hover:border-samurai-crimson/25 transition-all">
+                <i data-lucide="palette" class="w-5 h-5 text-samurai-crimson"></i>
+                <span class="text-xs md:text-sm font-semibold tracking-wider text-samurai-light">Visual Art</span>
+              </div>
+              <!-- Interest 3 -->
+              <div class="glass-panel p-4 rounded border border-white/5 flex items-center space-x-3 hover:border-samurai-crimson/25 transition-all">
+                <i data-lucide="music" class="w-5 h-5 text-samurai-crimson"></i>
+                <span class="text-xs md:text-sm font-semibold tracking-wider text-samurai-light">Singing</span>
+              </div>
+              <!-- Interest 4 -->
+              <div class="glass-panel p-4 rounded border border-white/5 flex items-center space-x-3 hover:border-samurai-crimson/25 transition-all">
+                <i data-lucide="compass" class="w-5 h-5 text-samurai-crimson"></i>
+                <span class="text-xs md:text-sm font-semibold tracking-wider text-samurai-light">Exploring Places</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Animated Timeline design -->
+        <div class="lg:col-span-6 space-y-8 lg:pl-8">
+          <h3 class="text-lg font-bold title-font tracking-wide text-samurai-light uppercase mb-6 flex items-center">
+            <i data-lucide="book-open" class="w-5 h-5 text-samurai-crimson mr-2"></i>
+            <span>Education History</span>
+          </h3>
+
+          <div class="relative border-l border-samurai-lightGray pl-6 space-y-8 ml-3">
+            <!-- Timeline Item 1: BCA -->
+            <div class="relative group">
+              <!-- Timeline node dot -->
+              <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-samurai-crimson border-4 border-samurai-black group-hover:scale-125 transition-transform duration-300"></div>
+              <div>
+                <span class="text-[10px] font-bold text-samurai-crimson bg-samurai-crimson/10 px-2 py-0.5 rounded uppercase tracking-wider">2023 - Present</span>
+                <h4 class="text-base font-bold text-samurai-light mt-2 uppercase tracking-wide">BCA (Bachelor of Computer Applications)</h4>
+                <p class="text-xs text-samurai-muted font-medium">Institute of Engineering and Management (IEM)</p>
+                <p class="text-xs text-samurai-crimson font-semibold mt-1">Current CGPA: 8.57</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2: HS -->
+            <div class="relative group">
+              <!-- Timeline node dot -->
+              <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-samurai-lightGray border-4 border-samurai-black group-hover:bg-samurai-crimson transition-colors duration-300"></div>
+              <div>
+                <span class="text-[10px] font-bold text-samurai-muted bg-white/5 px-2 py-0.5 rounded uppercase tracking-wider">2021 - 2023</span>
+                <h4 class="text-base font-bold text-samurai-light mt-2 uppercase tracking-wide">Higher Secondary Education</h4>
+                <p class="text-xs text-samurai-muted font-medium">Science Stream</p>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3: Secondary -->
+            <div class="relative group">
+              <!-- Timeline node dot -->
+              <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-samurai-lightGray border-4 border-samurai-black group-hover:bg-samurai-crimson transition-colors duration-300"></div>
+              <div>
+                <span class="text-[10px] font-bold text-samurai-muted bg-white/5 px-2 py-0.5 rounded uppercase tracking-wider">Completed 2021</span>
+                <h4 class="text-base font-bold text-samurai-light mt-2 uppercase tracking-wide">Secondary Education</h4>
+                <p class="text-xs text-samurai-muted font-medium">General Curriculum & Foundations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- RESUME SECTION -->
+    <section id="resume" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Qualifications</p>
+        <h2 class="text-3xl md:text-4xl font-black title-font uppercase">Resume & Honors</h2>
+        <div class="w-16 h-[2px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left: Resume Images Showcase Panel -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="glass-card p-6 md:p-8 rounded border border-white/5 flex-grow relative overflow-hidden flex flex-col justify-between space-y-6">
+            
+            <div class="text-center md:text-left">
+              <h3 class="text-2xl font-black tracking-wider text-samurai-light uppercase font-japanese">Resume Sheets</h3>
+              <p class="text-xs text-samurai-crimson tracking-widest uppercase font-semibold mt-1">Preview of Sudipta Naiya's Resume</p>
+            </div>
+            
+            <!-- Two Pages Preview Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Page 1 Image -->
+              <div class="relative group border border-white/10 rounded overflow-hidden bg-black/40 aspect-[1/1.41] shadow-lg hover:border-samurai-crimson/50 transition-all duration-300">
+                <img src="images/resume1.jpg" alt="Resume Page 1" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-all duration-300 space-y-2">
+                  <a href="images/resume1.jpg" download="Sudipta_Naiya_Resume_Page1.jpg" class="p-3 bg-samurai-crimson hover:bg-samurai-red rounded-full text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,4,41,0.5)]" title="Download Page 1">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                  </a>
+                  <span class="text-[10px] font-bold tracking-widest text-white uppercase transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">Page 1</span>
+                </div>
+                <div class="absolute top-2 left-2 bg-samurai-black/80 border border-white/10 px-2 py-0.5 rounded text-[10px] text-samurai-light font-bold font-japanese">P.1</div>
+              </div>
+
+              <!-- Page 2 Image -->
+              <div class="relative group border border-white/10 rounded overflow-hidden bg-black/40 aspect-[1/1.41] shadow-lg hover:border-samurai-crimson/50 transition-all duration-300">
+                <img src="images/resume2.jpg" alt="Resume Page 2" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-all duration-300 space-y-2">
+                  <a href="images/resume2.jpg" download="Sudipta_Naiya_Resume_Page2.jpg" class="p-3 bg-samurai-crimson hover:bg-samurai-red rounded-full text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,4,41,0.5)]" title="Download Page 2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                  </a>
+                  <span class="text-[10px] font-bold tracking-widest text-white uppercase transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">Page 2</span>
+                </div>
+                <div class="absolute top-2 left-2 bg-samurai-black/80 border border-white/10 px-2 py-0.5 rounded text-[10px] text-samurai-light font-bold font-japanese">P.2</div>
+              </div>
+            </div>
+
+            <!-- Footer Action Inside Panel -->
+            <div class="pt-4 border-t border-white/5 flex flex-wrap justify-between items-center gap-4">
+              <span class="text-[10px] font-semibold text-samurai-muted tracking-wider uppercase">Double Page Document</span>
+              <button onclick="downloadResume()" class="btn-slash bg-samurai-crimson border border-samurai-crimson hover:bg-samurai-red px-6 py-2.5 text-xs font-bold tracking-widest text-samurai-light uppercase inline-flex items-center space-x-2 hover:shadow-[0_0_20px_rgba(217,4,41,0.4)] transition-all">
+                <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                <span>Download Both Pages</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Achievements Showcase Panel -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div class="space-y-4 flex-grow flex flex-col justify-between">
+            <h3 class="text-lg font-bold title-font tracking-wide text-samurai-light uppercase mb-2 flex items-center">
+              <i data-lucide="award" class="w-5 h-5 text-samurai-crimson mr-2"></i>
+              <span>Honors & Achievements</span>
+            </h3>
+
+            <!-- Honor 1: Campus Tank -->
+            <div class="glass-panel p-5 rounded border border-white/5 flex items-start space-x-4 relative overflow-hidden group hover:border-samurai-crimson/20">
+              <div class="p-2.5 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson mt-1">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-samurai-light uppercase tracking-wider">Campus Tank</h4>
+                <p class="text-xs text-samurai-crimson font-semibold tracking-wider mt-0.5">Best Idea Award Winner</p>
+                <p class="text-xs text-samurai-muted leading-relaxed mt-2">
+                  Recognized for presenting "Campus Tank", a conceptual networking incubation system connecting students to institutional mentorship networks.
+                </p>
+              </div>
+            </div>
+
+            <!-- Honor 2: Vision In Motion -->
+            <div class="glass-panel p-5 rounded border border-white/5 flex items-start space-x-4 relative overflow-hidden group hover:border-samurai-crimson/20">
+              <div class="p-2.5 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson mt-1">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-samurai-light uppercase tracking-wider">Vision In Motion</h4>
+                <p class="text-xs text-samurai-crimson font-semibold tracking-wider mt-0.5">Project Competition Winner</p>
+                <p class="text-xs text-samurai-muted leading-relaxed mt-2">
+                  Awarded for presenting a functional application showcasing low-level system efficiency and data structure optimization.
+                </p>
+              </div>
+            </div>
+
+            <!-- Honor 3: Theatre Performance -->
+            <div class="glass-panel p-5 rounded border border-white/5 flex items-start space-x-4 relative overflow-hidden group hover:border-samurai-crimson/20">
+              <div class="p-2.5 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson mt-1">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-samurai-light uppercase tracking-wider">Theatre Performance</h4>
+                <p class="text-xs text-samurai-crimson font-semibold tracking-wider mt-0.5">Winner / Outstanding Performer</p>
+                <p class="text-xs text-samurai-muted leading-relaxed mt-2">
+                  Recognized for exceptional public execution, coordination, and team collaboration inside institutional creative drama circles.
+                </p>
+              </div>
+            </div>
+
+            <!-- Honor 4: Hackolution -->
+            <div class="glass-panel p-5 rounded border border-white/5 flex items-start space-x-4 relative overflow-hidden group hover:border-samurai-crimson/20">
+              <div class="p-2.5 rounded bg-samurai-crimson/10 border border-samurai-crimson/20 text-samurai-crimson mt-1">
+                <i data-lucide="code" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-samurai-light uppercase tracking-wider">Hackolution</h4>
+                <p class="text-xs text-samurai-crimson font-semibold tracking-wider mt-0.5">Project Participant & Builder</p>
+                <p class="text-xs text-samurai-muted leading-relaxed mt-2">
+                  Engineered and presented prototype systems under restrictive 36-hour sprint schedules.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="relative max-w-7xl mx-auto px-6 h-1 flex items-center justify-center">
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      <div class="absolute w-8 h-8 rounded-full bg-samurai-black border border-white/10 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 rotate-45 bg-samurai-crimson"></div>
+      </div>
+    </div>
+
+    <!-- CONNECT SECTION -->
+    <section id="connect" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-bold tracking-[0.25em] text-samurai-crimson uppercase mb-2">Contact</p>
+        <h2 class="text-3xl md:text-4xl font-black title-font uppercase">Connect With Me</h2>
+        <div class="w-16 h-[2px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <!-- Phone Card -->
+        <a href="tel:+918777675663" class="glass-card p-6 rounded border border-white/5 flex flex-col items-center text-center hover:border-samurai-crimson/30 transition-all duration-300">
+          <div class="w-12 h-12 bg-samurai-crimson/10 border border-samurai-crimson/20 rounded-full flex items-center justify-center mb-4 text-samurai-crimson">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-samurai-muted mb-2">Phone</h4>
+          <p class="text-sm font-semibold text-samurai-light">+91 8777675663</p>
+        </a>
+
+        <!-- Gmail Card -->
+        <a href="mailto:sudipton97@gmail.com" class="glass-card p-6 rounded border border-white/5 flex flex-col items-center text-center hover:border-samurai-crimson/30 transition-all duration-300">
+          <div class="w-12 h-12 bg-samurai-crimson/10 border border-samurai-crimson/20 rounded-full flex items-center justify-center mb-4 text-samurai-crimson">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-samurai-muted mb-2">Email</h4>
+          <p class="text-sm font-semibold text-samurai-light">sudipton97@gmail.com</p>
+        </a>
+
+        <!-- GitHub Card -->
+        <a href="https://github.com/Sudipta-glitch" target="_blank" class="glass-card p-6 rounded border border-white/5 flex flex-col items-center text-center hover:border-samurai-crimson/30 transition-all duration-300">
+          <div class="w-12 h-12 bg-samurai-crimson/10 border border-samurai-crimson/20 rounded-full flex items-center justify-center mb-4 text-samurai-crimson">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-samurai-muted mb-2">GitHub</h4>
+          <p class="text-sm font-semibold text-samurai-light">Sudipta-glitch</p>
+        </a>
+
+        <!-- LinkedIn Card -->
+        <a href="https://www.linkedin.com/in/sudipto-naiya" target="_blank" class="glass-card p-6 rounded border border-white/5 flex flex-col items-center text-center hover:border-samurai-crimson/30 transition-all duration-300">
+          <div class="w-12 h-12 bg-samurai-crimson/10 border border-samurai-crimson/20 rounded-full flex items-center justify-center mb-4 text-samurai-crimson">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-samurai-muted mb-2">LinkedIn</h4>
+          <p class="text-sm font-semibold text-samurai-light">sudipto-naiya</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-samurai-dark border-t border-white/5 py-12 px-6 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center space-y-8">
+      
+      <!-- Logo in footer -->
+      <a href="#home" class="text-2xl font-black title-font tracking-wider text-samurai-light hover:text-samurai-crimson transition-colors duration-300">
+        <span>SUDIPTA</span><span class="text-samurai-crimson">.</span>
+      </a>
+
+      <!-- Samurai Quote -->
+      <div class="max-w-xl mx-auto">
+        <p class="text-lg md:text-xl font-medium tracking-wide text-samurai-light font-japanese italic">
+          "Discipline Sharpens Skill. Consistency Builds Legacy."
+        </p>
+        <div class="w-10 h-[1px] bg-samurai-crimson mx-auto mt-4"></div>
+      </div>
+
+      <!-- Social Contacts Panel -->
+      <div class="flex items-center justify-center space-x-6">
+        <a href="https://github.com/Sudipta-glitch" target="_blank" class="p-3 bg-samurai-gray rounded-full border border-white/5 text-samurai-light hover:text-samurai-crimson hover:border-samurai-crimson/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,4,41,0.2)]">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/sudipto-naiya" target="_blank" class="p-3 bg-samurai-gray rounded-full border border-white/5 text-samurai-light hover:text-samurai-crimson hover:border-samurai-crimson/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,4,41,0.2)]">
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+        <a href="mailto:sudipton97@gmail.com" class="p-3 bg-samurai-gray rounded-full border border-white/5 text-samurai-light hover:text-samurai-crimson hover:border-samurai-crimson/30 transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,4,41,0.2)]">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+        </a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="text-xs text-samurai-muted tracking-wider">
+        &copy; 2026 Sudipta Naiya. All Rights Reserved. Built with Honor.
+      </div>
+      
+    </div>
+  </footer>
+
+  <!-- Core Javascript code -->
+  <script src="script.js"></script>
+</body>
+</html>
